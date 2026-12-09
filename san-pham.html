@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#315c3d">
+  <meta name="description" content="Danh mục 10 giải pháp tín dụng và sản phẩm tài chính doanh nghiệp toàn diện từ FIN BIZ.">
+  <title>Sản Phẩm & Giải Pháp Tài Chính | FIN BIZ</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="LOGO.png">
+  <link rel="apple-touch-icon" href="LOGO.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fin-biz.github.io/FIN-BIZ/san-pham.html">
+  <meta property="og:title" content="Sản Phẩm & Giải Pháp Tài Chính | FIN BIZ">
+  <meta property="og:description" content="Tối ưu hạn mức, giảm chi phí vốn với 10 gói giải pháp tín dụng thiết kế riêng cho SMEs và Hộ kinh doanh.">
+  <meta property="og:image" content="https://fin-biz.github.io/FIN-BIZ/LOGO.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pine: #315c3d;           /* Xanh lá thông chủ đạo */
+      --pine-deep: #e3eedb;      /* Xanh lá nhạt header */
+      --pine-soft: #527b59;      /* Xanh lá nhấn phụ */
+      --bg-gray: #eef2ef;        /* Nền xám nhẹ làm nổi bật thẻ Card */
+      --paper: #f4f6f4;
+      --white: #ffffff;          /* Thẻ Card trắng tinh */
+      --ink: #1f2a22;            /* Chữ xám đen đậm */
+      --muted: #5e6c61;          /* Chữ xám phụ */
+      --line: #d3dcd5;           /* Viền xám nhạt */
+      --silver: #9aa89f;
+      --zalo-blue: #0068ff;      /* Màu Zalo chuẩn */
+      --sans: "DM Sans", sans-serif;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05); 
+      --shadow-hover: 0 12px 32px rgba(49, 92, 61, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg-gray); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--pine-soft); font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+    .eyebrow::before { width: 22px; height: 2px; background: var(--silver); content: ""; }
+
+    /* TOPBAR & NAV MENU */
+    .topbar { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; background: var(--pine-deep); color: var(--ink); font-size: 11px; }
+    .topbar-inner { display: flex; min-height: 39px; align-items: center; justify-content: space-between; }
+    .topbar-note { display: flex; align-items: center; gap: 9px; }
+    .topbar-note::before { width: 6px; height: 6px; border-radius: 50%; background: var(--pine-soft); content: ""; }
+    .topbar-meta { display: flex; gap: 24px; }
+    
+    .nav { position: fixed; z-index: 49; top: 39px; right: max(32px, calc((100vw - 1160px) / 2)); left: max(32px, calc((100vw - 1160px) / 2)); display: flex; min-height: 78px; align-items: center; justify-content: space-between; padding: 0 18px 0 10px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px); border: 1px solid rgba(49, 92, 61, 0.1); border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--pine); }
+    .brand-logo { display: block; width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; }
+    .brand-name { display: block; font-size: 15px; font-weight: 700; letter-spacing: 1.2px; line-height: 1.1; }
+    .brand-caption { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; }
+    
+    .nav-links { display: flex; align-items: center; gap: 20px; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .nav-links a:not(.nav-cta):not(.nav-zalo) { position: relative; padding: 4px 0; margin-right: 8px; }
+    .nav-links a:not(.nav-cta):not(.nav-zalo):hover, .nav-links a.active { color: var(--pine); }
+    .nav-links a.active::after { content: ""; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: var(--pine); }
+    
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-cta { min-height: 42px; padding: 0 16px; border: 1px solid var(--pine); display: inline-flex; align-items: center; background: var(--pine); color: var(--white); border-radius: 6px; font-weight: 700; font-size: 13px; transition: all .2s ease; }
+    .nav-cta:hover { border-color: #24482f; background: #24482f; color: var(--white); transform: translateY(-1px); }
+    
+    .nav-zalo { min-height: 42px; padding: 0 16px; border: 1px solid var(--zalo-blue); display: inline-flex; align-items: center; gap: 6px; background: #f0f6ff; color: var(--zalo-blue); border-radius: 6px; font-weight: 700; font-size: 13px; transition: all .2s ease; }
+    .nav-zalo:hover { background: var(--zalo-blue); color: var(--white); transform: translateY(-1px); }
+
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--pine); cursor: pointer; border-radius: 4px; }
+    .menu-glyph, .menu-glyph::before, .menu-glyph::after { display: block; width: 18px; height: 1px; margin: auto; background: currentColor; content: ""; }
+    .menu-glyph { position: relative; }
+    .menu-glyph::before, .menu-glyph::after { position: absolute; left: 0; }
+    .menu-glyph::before { top: -6px; }
+    .menu-glyph::after { top: 6px; }
+
+    /* PAGE HEADER */
+    .page-header { padding: 160px 0 60px; background: var(--pine-deep); border-bottom: 1px solid var(--line); }
+    .page-header h1 { font-size: clamp(36px, 5vw, 52px); color: var(--pine); margin: 10px 0 16px; font-family: 'Playfair Display', serif; }
+    .page-header p { max-width: 650px; color: var(--muted); font-size: 16px; }
+
+    /* PRODUCTS GRID */
+    .products-section { padding: 60px 0 100px; background: var(--bg-gray); }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    
+    .product-card { 
+      background: var(--white); 
+      border: 1px solid var(--line); 
+      border-radius: 10px; 
+      overflow: hidden; 
+      display: flex; 
+      flex-direction: column; 
+      box-shadow: var(--shadow-card); 
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s; 
+    }
+    .product-card:hover { 
+      transform: translateY(-6px); 
+      box-shadow: var(--shadow-hover); 
+      border-color: rgba(49, 92, 61, 0.3); 
+    }
+    .product-thumb-wrap { width: 100%; height: 180px; overflow: hidden; position: relative; background: #e2e8e4; }
+    .product-thumb { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .product-card:hover .product-thumb { transform: scale(1.06); }
+    
+    .product-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; background: var(--white); }
+    .product-code { font-size: 11px; font-weight: 700; color: var(--pine-soft); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .product-title { font-size: 17px; font-weight: 700; color: var(--pine); margin: 0 0 10px; line-height: 1.35; font-family: 'Playfair Display', serif; }
+
+    /* PHẦN PILL BADGES (THẺ TÓM TẮT THÔNG SỐ) */
+    .product-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .badge-pill { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: #f0f4f1; color: var(--pine); border: 1px solid rgba(49, 92, 61, 0.15); display: inline-flex; align-items: center; gap: 4px; }
+    .badge-pill.highlight { background: #e3eedb; border-color: rgba(49, 92, 61, 0.3); font-weight: 700; }
+
+    .product-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.55; }
+    
+    .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); }
+    .btn-card-check { display: flex; align-items: center; justify-content: center; width: 100%; padding: 9px 12px; background: var(--pine); color: var(--white); font-size: 12.5px; font-weight: 700; border-radius: 6px; transition: background 0.2s; text-align: center; }
+    .btn-card-check:hover { background: #24482f; }
+    
+    .btn-card-zalo { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px 12px; background: #f0f6ff; color: var(--zalo-blue); border: 1px solid rgba(0, 104, 255, 0.2); font-size: 12px; font-weight: 700; border-radius: 6px; transition: all 0.2s; text-align: center; }
+    .btn-card-zalo:hover { background: var(--zalo-blue); color: var(--white); }
+
+    /* FLOATING CONTACT WIDGET */
+    .floating-widget { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
+    .widget-btn { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; color: #ffffff; box-shadow: 0 6px 20px rgba(0,0,0,0.2); transition: transform 0.25s ease; }
+    .widget-btn:hover { transform: translateY(-3px) scale(1.05); }
+    .widget-btn.phone { background-color: var(--pine); }
+    .widget-btn.zalo { background-color: var(--zalo-blue); font-weight: 800; font-size: 13px; }
+    .widget-btn svg { width: 24px; height: 24px; fill: currentColor; }
+
+    footer { padding: 36px 0; background: #e0e6e1; color: #4e5e51; font-size: 13px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--pine); font-weight: 700; letter-spacing: 1px; }
+    .footer-logo { width: 38px; height: 38px; object-fit: contain; }
+    .footer-links { display: flex; gap: 22px; font-weight: 600; }
+
+    @media (max-width: 1100px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar-meta { display: none; }
+      .nav { right: 16px; left: 16px; }
+      .nav-links { display: none; }
+      .nav-links.mobile-open { display: flex; position: absolute; top: 82px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-radius: 8px; }
+      .nav-actions { flex-direction: column; width: 100%; margin-top: 10px; }
+      .nav-cta, .nav-zalo { width: 100%; justify-content: center; }
+      .menu-toggle { display: block; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/finbiz-visual-refresh.css">
+  <link rel="stylesheet" href="assets/finbiz-account.css">
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="topbar-note">Giải pháp tài chính & cấp vốn tín chấp cho doanh nghiệp</span>
+      <div class="topbar-meta">
+        <a href="tel:+84358608830">0358 608 830</a>
+        <a href="mailto:nguyentung1809@outlook.com">nguyentung1809@outlook.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU CHÍNH -->
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a class="brand" href="index.html" aria-label="FIN BIZ">
+      <img class="brand-logo" src="LOGO.png" alt="Logo FIN BIZ" width="52" height="52">
+      <span><span class="brand-name">FIN BIZ</span><span class="brand-caption">Tư vấn &amp; giải pháp</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Mở menu" onclick="toggleFinbizMenu(this)"><span class="menu-glyph"></span></button>
+    <div class="nav-links" id="main-menu">
+  <a href="index.html">Trang chủ</a>
+  <a href="doanh-nghiep-xuat-khau.html">Doanh nghiệp xuất khẩu</a>
+  <a href="san-pham.html">Sản phẩm</a>
+  <a href="kien-thuc.html">Kiến thức</a>
+      
+      <div class="nav-actions">
+        <a class="nav-zalo" href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer">
+          💬 Tư vấn Zalo 1:1
+        </a>
+        <a class="nav-cta" href="dang-ky-vay.html">
+          📋 Kiểm tra điều kiện vay ↗
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">Giải pháp tín dụng B2B</p>
+      <h1>10 Sản Phẩm Tài Chính Doanh Nghiệp</h1>
+      <p>Cung cấp các gói tư vấn, vay tín chấp, tài trợ dòng tiền ngắn - trung hạn và chiết khấu xuất nhập khẩu tối ưu chi phí vốn dành cho Doanh nghiệp & Hộ kinh doanh.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <section class="products-section">
+    <div class="wrap">
+      <p class="content-disclaimer">Danh mục dưới đây mô tả nhóm nhu cầu tham khảo, không phải chào mời hay cam kết cấp vốn. Hạn mức, lãi suất, thời hạn, tài sản bảo đảm và khả năng cung cấp cần được xác nhận với tổ chức tài chính tại thời điểm nộp hồ sơ.</p>
+      <div class="products-grid">
+
+        <!-- 1. Upper HHB -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80" alt="Hợp đồng vay kinh doanh" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - UPPER HHB</span>
+            <h2 class="product-title">Vay Tín Chấp Doanh Nghiệp & HKD Lớn (Upper HHB)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Vốn kinh doanh</span>
+              <span class="badge-pill">SME &amp; hộ kinh doanh</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Gói vay tín chấp dành riêng cho Chủ hộ kinh doanh và Doanh nghiệp lớn có dòng tiền thực tế tốt và kê khai thuế minh bạch.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/upper-hhb.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. VP SME -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80" alt="Sản xuất vận tải hàng hóa" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - VP SME</span>
+            <h2 class="product-title">Vay Tín Chấp Bổ Sung Vốn Lưu Động SME</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Vốn lưu động</span>
+              <span class="badge-pill">Doanh nghiệp SME</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Giải pháp tài trợ vốn lưu động ngắn hạn dành cho các Doanh nghiệp vừa và nhỏ (SME) có lịch sử tín dụng tốt và doanh thu ổn định.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/vp-sme.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Fimex AR Flex -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="Hóa đơn chứng từ B2B" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - FIMEX AR FLEX</span>
+            <h2 class="product-title">Tài Trợ Theo Hóa Đơn Bán Hàng (Fimex AR Flex)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Khoản phải thu</span>
+              <span class="badge-pill">Hợp đồng B2B</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Tham khảo phương án vốn dựa trên hóa đơn và khoản phải thu bán hàng B2B.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/fimex-ar-flex.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Quỹ JF -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Đầu tư cấp vốn doanh nghiệp" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ JF</span>
+            <h2 class="product-title">Quỹ Đầu Tư & Cấp Vốn Doanh Nghiệp JF (Jenfi)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Vốn tăng trưởng</span>
+              <span class="badge-pill">🚀 Doanh nghiệp tăng trưởng</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Nguồn vốn quỹ Jenfi dành cho doanh nghiệp tăng trưởng, áp dụng phạm vi bán kính địa lý và danh mục ngành nghề thẩm định khắt khe.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/quy-jf.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Quỹ PT -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Hạ tầng thiết bị công nghệ" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ PT</span>
+            <h2 class="product-title">Quỹ Cấp Vốn Vận Hành PT (Protus)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Vốn vận hành</span>
+              <span class="badge-pill">💻 Ngành E-com / Tech</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Giải pháp tài tài hạ tầng máy chủ, thiết bị và vốn lưu động cho doanh nghiệp công nghệ, thương mại điện tử và dịch vụ số.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/quy-pt.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Quỹ AD -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="Ứng vốn nhân sự lương" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ AD</span>
+            <h2 class="product-title">Quỹ Tín Dụng Doanh Nghiệp AD (Advance)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">👥 Vốn Payroll / Lương</span>
+              <span class="badge-pill">Nhu cầu nhân sự</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Giải pháp ứng vốn chi trả lương (Payroll Financing) và ứng vốn ngắn hạn cho doanh nghiệp ổn định dòng tiền nhân sự.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/quy-ad.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Quỹ CR -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Kho bãi nhà xưởng sản xuất" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ CR</span>
+            <h2 class="product-title">Quỹ Tài Trợ Chuỗi Cung Ứng CR (Credita)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">🏭 Chuỗi đại lý / NPP</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+              <span class="badge-pill">🛡️️ Bảo lãnh chuỗi</span>
+            </div>
+
+            <p class="product-desc">Sản phẩm tài trợ vốn chuyên sâu cho các đại lý, nhà phân phối và nhà cung ứng phụ trợ trong chuỗi liên kết sản xuất.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/quy-cr.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Quỹ FS -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80" alt="Fintech P2P Lending" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ FS</span>
+            <h2 class="product-title">Quỹ Cấp Vốn Vận Hành FS (Funding Societies VN)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Vốn xoay vòng</span>
+              <span class="badge-pill">Sản phẩm tài chính</span>
+              <span class="badge-pill">Theo hồ sơ</span>
+            </div>
+
+            <p class="product-desc">Nguồn vốn thấu chi và vay tín chấp kinh doanh ngắn hạn thông qua nền tảng công nghệ tài chính P2P uy tín khu vực.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/funding-societies.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Quỹ CL -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Máy móc thiết bị dây chuyền" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ CL</span>
+            <h2 class="product-title">Quỹ Tín Dụng Linh Hoạt CL (Chailease)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">🚜 Thuê tài chính / Máy móc</span>
+              <span class="badge-pill">Máy móc, thiết bị</span>
+              <span class="badge-pill">🛡️ Tín chấp kèm</span>
+            </div>
+
+            <p class="product-desc">Cho vay bổ sung vốn lưu động dành riêng cho các doanh nghiệp đang sử dụng dịch vụ thuê tài chính máy móc thiết bị.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/quy-cl.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Quỹ MF -->
+        <div class="product-card">
+          <div class="product-thumb-wrap">
+            <img class="product-thumb" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80" alt="Cảng biển xuất nhập khẩu B2B" loading="lazy">
+          </div>
+          <div class="product-content">
+            <span class="product-code">FINBIZ - QUỸ MF</span>
+            <h2 class="product-title">Quỹ Chiết Khấu T/T Trả Sau Cho DN Xuất Khẩu (MF)</h2>
+            
+            <div class="product-badges">
+              <span class="badge-pill highlight">Tài trợ thương mại</span>
+              <span class="badge-pill">🌐 Doanh nghiệp XNK</span>
+              <span class="badge-pill">🛡️ Tín dụng XNK</span>
+            </div>
+
+            <p class="product-desc">Tham khảo phương án vốn theo hợp đồng xuất khẩu, hóa đơn và bộ chứng từ; điều kiện tùy hồ sơ và tổ chức tài trợ.</p>
+            
+            <div class="card-actions">
+              <a href="san-pham/quy-mf.html" class="btn-card-check">Kiểm tra điều kiện vay gói này ↗</a>
+              <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="btn-card-zalo">💬 Tư vấn Zalo gói này</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="LOGO.png" alt="Logo FIN BIZ">
+        <span>FIN BIZ</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="doanh-nghiep-xuat-khau.html">Doanh nghiệp xuất khẩu</a>
+        <a href="san-pham.html">Sản phẩm</a>
+        <a href="kien-thuc.html">Kiến thức</a>
+        <a href="dang-ky-vay.html">Kiểm tra điều kiện vay</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WIDGET -->
+  <div class="floating-widget" aria-label="Kênh liên hệ nhanh">
+    <a href="https://zalo.me/0358608830" target="_blank" rel="noopener noreferrer" class="widget-btn zalo" aria-label="Chat Zalo">Zalo</a>
+    <a href="tel:+84358608830" class="widget-btn phone" aria-label="Gọi điện">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('main-menu');
+      menu.classList.toggle('mobile-open');
+    }
+  </script>
+  <script src="assets/finbiz-site.js"></script>
+  <script src="assets/finbiz-supabase-config.js"></script>
+  <script type="module" src="assets/finbiz-account.js"></script>
+</body>
+</html>

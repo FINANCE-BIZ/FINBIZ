@@ -1,0 +1,49 @@
+/* FIN BIZ shared account + identity verification */
+.finbiz-account-mount{display:flex;align-items:center;margin-left:10px}
+.finbiz-account-trigger{border:1px solid var(--pine,#315c3d);background:var(--pine,#315c3d);color:#fff;border-radius:999px;padding:10px 15px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.finbiz-account-trigger:hover{filter:brightness(1.08)}
+.finbiz-user-label{font-size:12px;font-weight:800;color:var(--pine,#315c3d);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.finbiz-modal{position:fixed;inset:0;z-index:9999;background:rgba(15,25,18,.62);display:none;align-items:center;justify-content:center;padding:16px}
+.finbiz-modal.is-open{display:flex}
+.finbiz-modal-card{width:min(620px,100%);max-height:min(92vh,900px);overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 25px 90px rgba(0,0,0,.3);font-family:'DM Sans',sans-serif;color:#1d2b22}
+.finbiz-modal-head{display:flex;align-items:start;justify-content:space-between;gap:12px;border-bottom:1px solid #e5ebe6;padding-bottom:13px;margin-bottom:16px}
+.finbiz-modal-head h2{font:700 22px 'Playfair Display',serif;margin:0;color:#244b36}
+.finbiz-close{width:36px;height:36px;border:0;border-radius:50%;background:#eef3ef;font-size:22px;cursor:pointer;color:#244b36}
+.finbiz-auth-tabs{display:flex;gap:8px;background:#f0f4f0;padding:5px;border-radius:999px;margin:14px 0}
+.finbiz-auth-tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font-weight:700;font-size:12px;cursor:pointer}
+.finbiz-auth-tabs button.active{background:#315c3d;color:#fff}
+.finbiz-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.finbiz-field{margin:10px 0;min-width:0}
+.finbiz-field.full{grid-column:1/-1}
+.finbiz-field label{display:block;font-size:11px;font-weight:800;margin:0 0 6px;color:#405548}
+.finbiz-field input,.finbiz-field textarea{display:block;width:100%;border:1px solid #d7e0d9;background:#fbfcfb;border-radius:9px;padding:12px;font:13px 'DM Sans',sans-serif;color:#1d2b22;min-width:0}
+.finbiz-field input:focus,.finbiz-field textarea:focus{outline:2px solid #b9d0bf;border-color:#527b59}
+.finbiz-primary{border:0;background:#315c3d;color:white;border-radius:999px;padding:12px 18px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.finbiz-primary:disabled{opacity:.55;cursor:wait}
+.finbiz-secondary{border:1px solid #cfdad2;background:white;color:#315c3d;border-radius:999px;padding:10px 15px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.finbiz-muted{font-size:11px;line-height:1.6;color:#718075}
+.finbiz-status{font-size:12px;line-height:1.5;margin:9px 0;color:#315c3d;overflow-wrap:anywhere}
+.finbiz-status.error{color:#a12d2d}
+.finbiz-account-summary{background:#f4f7f4;border:1px solid #e0e9e1;padding:14px;border-radius:12px;margin-bottom:15px}
+.finbiz-account-summary strong{display:block;color:#234831;margin-bottom:4px}
+.finbiz-kyc-card{border:1px solid #dfe8e1;border-radius:13px;padding:15px;margin:14px 0;background:#fbfcfb}
+.finbiz-kyc-card h3{margin:0 0 6px;font-size:16px;color:#264d37}
+.finbiz-status-pill{display:inline-block;border-radius:99px;padding:6px 10px;background:#edf2ed;color:#315c3d;font-weight:800;font-size:10px}
+.finbiz-status-pill.pending{background:#fff5dc;color:#805d12}
+.finbiz-status-pill.rejected{background:#fcebea;color:#a12d2d}
+.finbiz-admin-shell{max-width:1120px;margin:32px auto;padding:0 20px 60px;font-family:'DM Sans',sans-serif;color:#1d2b22}
+.finbiz-admin-shell h1{font:700 clamp(28px,4vw,42px) 'Playfair Display',serif;color:#244b36}
+.finbiz-admin-card{border:1px solid #dce5de;background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 30px rgba(35,68,48,.05)}
+.finbiz-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.finbiz-id-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.finbiz-id-preview a{display:block;color:#315c3d;font-size:12px;font-weight:700}
+.finbiz-id-preview img{width:100%;max-height:240px;object-fit:contain;border:1px solid #e3e8e3;border-radius:8px;background:#f5f5f5;margin-top:5px}
+.finbiz-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.finbiz-admin-actions button{border:0;border-radius:999px;padding:10px 14px;font-weight:800;font-size:11px;cursor:pointer}
+.finbiz-approve{background:#315c3d;color:#fff}.finbiz-reject{background:#f8e9e7;color:#9d3029}
+.finbiz-admin-table{width:100%;border-collapse:collapse;font-size:12px;overflow-wrap:anywhere}
+.finbiz-admin-table th,.finbiz-admin-table td{padding:10px;border-bottom:1px solid #e9eee9;text-align:left;vertical-align:top}
+.finbiz-consent{display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.5;color:#58685d;margin:12px 0}
+.finbiz-consent input{margin-top:2px;flex:none}
+@media(max-width:900px){.finbiz-account-mount{margin:8px 0 0}.finbiz-account-trigger{width:100%;justify-content:center}.finbiz-modal-card{padding:17px}.finbiz-admin-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.finbiz-form-grid,.finbiz-id-preview{grid-template-columns:1fr}.finbiz-field.full{grid-column:auto}.finbiz-modal{padding:8px}.finbiz-modal-card{max-height:95vh;border-radius:14px}.finbiz-admin-shell{padding-left:14px;padding-right:14px}.finbiz-admin-table{font-size:10px}}
