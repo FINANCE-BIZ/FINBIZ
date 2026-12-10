@@ -1,4 +1,4 @@
 window.FINBIZ_SUPABASE_CONFIG = {
-  url: 'https://gyatxwqdsbsvlulqnlbq.supabase.co',
-  anonKey: 'sb_publishable_Dwg9SoogAwoCMSaE3xJVEA_b4EZ5fUa'
-};
+    url: "https://icloxwzrnwummbsjdiut.supabase.co",
+      anonKey: "sb_publishable_VHv23XczhqH9LjXlWRiTCA_4tSWYZNz"
+      };
