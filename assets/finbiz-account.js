@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const config=window.FINBIZ_SUPABASE_CONFIG;
 if(!config?.url||!config?.anonKey){console.error('FIN BIZ Supabase config missing');}
